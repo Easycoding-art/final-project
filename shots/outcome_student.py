@@ -226,7 +226,7 @@ def track_ball(detections, rim):
             self.F = None
             self.H = np.array([[1, 0, 0, 0], [0, 1, 0, 0]])
             self.Q = None
-            self.R = np.eye(2) * 10
+            self.R = np.eye(2) * 5
             self.initialized = False
         def predict(self, dt):
             if not self.initialized:
@@ -237,7 +237,7 @@ def track_ball(detections, rim):
                 [0, 0, 1, 0],
                 [0, 0, 0, 1]
             ])
-            q = 1.0
+            q = 10.0
             self.Q = np.array([
                 [dt**4/4, 0, dt**3/2, 0],
                 [0, dt**4/4, 0, dt**3/2],
@@ -269,7 +269,7 @@ def track_ball(detections, rim):
     for frame, time_s, objects in detections:
         ball = None
         for obj in objects:
-            if obj['class_name'] == 'ball' and obj['confidence'] >= 0.2:
+            if obj['class_name'] == 'ball' and obj['confidence'] >= 0.3:
                 ball = obj
                 break
         if prev_time is None:
@@ -341,5 +341,5 @@ def find_candidates(tracks, rim):
                 if curr['time_s'] - last_candidate_time >= suppression_time:
                     candidates.append(curr['time_s'])
                     last_candidate_time = curr['time_s']
-    
+
     return candidates

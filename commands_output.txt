@@ -1,0 +1,128 @@
+python -m project video --output outputs                                                                                                  
+{                        
+  "clips": 2,
+  "pairs_per_clip": 29,
+  "output": "outputs\\video"
+}
+python scripts/check.py contracts                        
+test_ball_missing_frames_and_prefix (tests.test_contracts.StudentContractTests.test_ball_missing_frames_and_prefix) ... ok
+test_candidates_observed_time_and_causality (tests.test_contracts.StudentContractTests.test_candidates_observed_time_and_causality) ... ok
+test_cosine_invalid_and_empty (tests.test_contracts.StudentContractTests.test_cosine_invalid_and_empty) ... ok
+test_cosine_values_and_normalization (tests.test_contracts.StudentContractTests.test_cosine_values_and_normalization) ... ok
+test_model_shapes_and_gradients (tests.test_contracts.StudentContractTests.test_model_shapes_and_gradients) ... ok
+test_people_complete_timeline_and_prefix (tests.test_contracts.StudentContractTests.test_people_complete_timeline_and_prefix) ... ok
+test_people_empty_observations (tests.test_contracts.StudentContractTests.test_people_empty_observations) ... ok
+test_retrieval_unknown_tie_and_empty (tests.test_contracts.StudentContractTests.test_retrieval_unknown_tie_and_empty) ... ok
+test_temporal_model_uses_history (tests.test_contracts.StudentContractTests.test_temporal_model_uses_history) ... ok
+test_training_changes_weights (tests.test_contracts.StudentContractTests.test_training_changes_weights) ... ok
+test_training_windows_labels_and_endpoints (tests.test_contracts.StudentContractTests.test_training_windows_labels_and_endpoints) ... ok
+test_flow_detects_translation (tests.test_practice.PracticeTests.test_flow_detects_translation) ... ok
+test_heatmap_clips_image_boundary (tests.test_practice.PracticeTests.test_heatmap_clips_image_boundary) ... ok
+test_iou_tracker_assigns_detections_once_and_handles_empty (tests.test_practice.PracticeTests.test_iou_tracker_assigns_detections_once_and_handles_empty) ... ok
+test_iou_tracker_expires_tracks_and_preserves_prefix (tests.test_practice.PracticeTests.test_iou_tracker_expires_tracks_and_preserves_prefix) ... ok
+test_motion_mask_removes_small_components (tests.test_practice.PracticeTests.test_motion_mask_removes_small_components) ... ok
+test_motion_summary_uses_mask_and_time (tests.test_practice.PracticeTests.test_motion_summary_uses_mask_and_time) ... ok
+test_statistics_does_not_bridge_missing_observation (tests.test_practice.PracticeTests.test_statistics_does_not_bridge_missing_observation) ... ok
+test_video_keeps_original_time_and_limits_frames (tests.test_practice.PracticeTests.test_video_keeps_original_time_and_limits_frames) ... ok
+test_video_rejects_invalid_inputs (tests.test_practice.PracticeTests.test_video_rejects_invalid_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 7.008s
+
+OK
+python -m project run --models artifacts --output outputs
+{
+  "training": {
+    "last": {
+      "best_epoch": 48,
+      "weight_delta_l2": 2.734426498413086,
+      "measured_seconds": 4.537836499977857
+    },
+    "mean": {
+      "best_epoch": 64,
+      "weight_delta_l2": 5.481989860534668,
+      "measured_seconds": 0.37386230006814003
+    },
+    "gru": {
+      "best_epoch": 120,
+      "weight_delta_l2": 7.410567283630371,
+      "measured_seconds": 3.6865171999670565
+    }
+  },
+  "thresholds": [
+    {
+      "metric": "outcome.gru.aggregate.event_f1",
+      "value": 0.3333333333333333,
+      "operator": ">=",
+      "threshold": 0.85,
+      "passed": false
+    },
+    {
+      "metric": "outcome.gru.aggregate.end_to_end_accuracy",
+      "value": 0.36363636363636365,
+      "operator": ">=",
+      "threshold": 0.65,
+      "passed": false
+    },
+    {
+      "metric": "outcome.gru.aggregate.resolved_coverage",
+      "value": 0.36363636363636365,
+      "operator": ">=",
+      "threshold": 0.85,
+      "passed": false
+    },
+    {
+      "metric": "outcome.gru.aggregate.brier",
+      "value": 3.346587687909306e-06,
+      "operator": "<=",
+      "threshold": 0.3,
+      "passed": true
+    },
+    {
+      "metric": "outcome.gru.aggregate.macro_f1",
+      "value": 1.0,
+      "operator": ">=",
+      "threshold": 0.6,
+      "passed": true
+    },
+    {
+      "metric": "people.aggregate.idf1",
+      "value": 0.40398218496201205,
+      "operator": ">=",
+      "threshold": 0.35,
+      "passed": true
+    },
+    {
+      "metric": "people.aggregate.recall",
+      "value": 0.8470588235294118,
+      "operator": ">=",
+      "threshold": 0.75,
+      "passed": true
+    },
+    {
+      "metric": "people.aggregate.retrieval_top1",
+      "value": 0.918918918918919,
+      "operator": ">=",
+      "threshold": 0.75,
+      "passed": true
+    }
+  ],
+  "videos": [
+    {
+      "path": "outputs\\videos\\indoor_09.ball.mp4",
+      "frames": 871,
+      "fps": 7.492507492507669
+    },
+    {
+      "path": "outputs\\videos\\basket_S6T2_post.prediction.mp4",
+      "frames": 150,
+      "fps": 9.99,
+      "mode": "prediction"
+    }
+  ],
+  "video_exercise": {
+    "clips": 2,
+    "pairs_per_clip": 29,
+    "output": "outputs\\video"
+  }
+}

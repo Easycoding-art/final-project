@@ -87,6 +87,7 @@ def train(root=ROOT, output=ROOT / "artifacts", seed=17, epochs=120):
         or not np.isin(ty, [0, 1]).all()
     ):
         raise ValueError("Invalid training windows")
+
     for r in validation:
         pred = predict_stream(
             r["x"], r["data"]["time_s"], r["candidates"], lambda x: 0.5, 16

@@ -155,9 +155,16 @@ def track_with_deepsort(data, fps, max_age_s=1.0, cosine_threshold=0.3):
             bbox_xywh = track.to_tlwh()
             if bbox_xywh is not None:
                 x, y, w, h = bbox_xywh
+                x1, y1, x2, y2 = x, y, x + w, y + h
+                if x2 < x1:
+                    x1, x2 = x2, x1
+                if y2 < y1:
+                    y1, y2 = y2, y1
+                if w <= 0 or h <= 0:
+                    continue
                 confirmed_tracks_data.append({
                     'track_id' : track.track_id,
-                    'bbox_xyxy' : [x, y, x + w, y + h],
+                    'bbox_xyxy' : [float(x1), float(y1), float(x2), float(y2)],
                     'track_obj' : track,
                 })
         det_idx_map = {}
@@ -200,7 +207,7 @@ def track_with_deepsort(data, fps, max_age_s=1.0, cosine_threshold=0.3):
             'time_s' : time_s,
             'tracks' : frame_tracks
         })
-    
+
     return results
 
 def get_iou(box1, box2):
@@ -213,7 +220,7 @@ def get_iou(box1, box2):
         area1 = (box1[2] - box1[0]) * (box1[3] - box1[1])
         area2 = (box2[2] - box2[0]) * (box2[3] - box2[1])
         union = area1 + area2 - intersection
-        
+
         return intersection / union if union > 0 else 0
 
 def track_with_iou(data, fps, max_age_s=0.5, iou_threshold=0.3):
@@ -302,14 +309,29 @@ def track_with_iou(data, fps, max_age_s=0.5, iou_threshold=0.3):
                     break
 
             for track_idx, det_idx in matches:
-                tracks[track_idx]['bbox'] = bboxes[det_idx].tolist()
+                bbox = bboxes[det_idx].tolist()
+                if bbox[2] < bbox[0]:
+                    bbox[0], bbox[2] = bbox[2], bbox[0]
+                if bbox[3] < bbox[1]:
+                    bbox[1], bbox[3] = bbox[3], bbox[1]
+                if bbox[2] <= bbox[0] or bbox[3] <= bbox[1]:
+                    continue
+                tracks[track_idx]['bbox'] = bbox
                 tracks[track_idx]['missed_steps'] = 0
                 tracks[track_idx]['observed'] = True
                 tracks[track_idx]['detection_index'] = int(det_indices[det_idx])
             for det_idx in unmatched_dets:
+                bbox = bboxes[det_idx].tolist()
+
+                if bbox[2] < bbox[0]:
+                    bbox[0], bbox[2] = bbox[2], bbox[0]
+                if bbox[3] < bbox[1]:
+                    bbox[1], bbox[3] = bbox[3], bbox[1]
+                if bbox[2] <= bbox[0] or bbox[3] <= bbox[1]:
+                    continue
                 tracks.append({
                     'track_id' : next_track_id,
-                    'bbox' : bboxes[det_idx].tolist(),
+                    'bbox' : bbox,
                     'missed_steps' : 0,
                     'observed' : True,
                     'confirmed' : True,
